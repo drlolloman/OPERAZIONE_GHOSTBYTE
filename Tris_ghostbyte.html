@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Tris vs Ghostbyte</title>
+<style>
+  body { font-family: Arial; text-align: center; }
+  table { margin: auto; }
+  td { width: 60px; height: 60px; font-size: 2em; text-align: center; border: 1px solid #000; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Sfida Ghostbyte!</h1>
+<p>Se vinci, otterrai la chiave per il modulo.</p>
+<table>
+<tr>
+<td onclick="makeMove(this,0)"></td>
+<td onclick="makeMove(this,1)"></td>
+<td onclick="makeMove(this,2)"></td>
+</tr>
+<tr>
+<td onclick="makeMove(this,3)"></td>
+<td onclick="makeMove(this,4)"></td>
+<td onclick="makeMove(this,5)"></td>
+</tr>
+<tr>
+<td onclick="makeMove(this,6)"></td>
+<td onclick="makeMove(this,7)"></td>
+<td onclick="makeMove(this,8)"></td>
+</tr>
+</table>
+<p id="message"></p>
+
+<script>
+let board = ["","","","","","","","",""];
+let player = "X";
+let ai = "O";
+
+function makeMove(cell, index){
+    if(board[index]!=="") return;
+    board[index] = player;
+    cell.innerHTML = player;
+    if(checkWin(player)){endGame("Hai vinto! Chiave: GHOST-42X"); return;}
+    if(board.every(c=>c!=="")){endGame("Pareggio! Riprova."); return;}
+    aiMove();
+}
+
+function aiMove(){
+    let empty = board.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+    let move = empty[Math.floor(Math.random()*empty.length)]; // IA casuale semplice
+    board[move] = ai;
+    document.querySelectorAll("td")[move].innerHTML = ai;
+    if(checkWin(ai)){endGame("Ghostbyte ha vinto! Riprova."); return;}
+}
+
+function checkWin(p){
+    const wins = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+    return wins.some(c=>c.every(i=>board[i]===p));
+}
+
+function endGame(msg){
+    document.getElementById("message").innerText = msg;
+    document.querySelectorAll("td").forEach(c=>c.onclick=null);
+}
+</script>
+</body>
+</html>
